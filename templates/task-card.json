@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "task_id": "example-documentation-v1",
+  "route": "documentation",
+  "objective": "Deliver a documented workflow in a frozen artifact",
+  "scope": {
+    "environment": "authorized cloud workspace",
+    "allowed_changes": [
+      "synthetic documentation package only"
+    ]
+  },
+  "producer": "producer-example",
+  "dependencies": [],
+  "checks": [
+    {
+      "id": "required-documents",
+      "adapter": "required-files",
+      "params": {
+        "paths": [
+          "WORKFLOW.md",
+          "templates/lesson.md"
+        ]
+      }
+    }
+  ]
+}

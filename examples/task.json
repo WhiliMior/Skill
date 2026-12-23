@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "task_id": "replace-demo",
+  "route": "feature",
+  "objective": "Transform before to after and retain the required accompanying asset.",
+  "scope": {
+    "environment": "approved local sandbox",
+    "allowed_changes": ["synthetic candidate only"]
+  },
+  "producer": "producer-1",
+  "checks": [
+    {
+      "id": "replace",
+      "adapter": "replacement",
+      "params": {"source": "source.txt", "result": "result.txt", "needle": "before", "replacement": "after", "assets": ["asset.txt"]}
+    }
+  ]
+}

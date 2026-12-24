@@ -4,6 +4,7 @@
 
 | 经验 ID | 适用场景 | 状态 | 验证版本 | 经验文档 |
 |---|---|---|---|---|
+| system-impact-v1 | 新需求的整体系统影响与资源生命周期 | 已核合成门禁，生产效果待测 | impact-map schema 1；11 个合成测试 | [经验](../docs/lessons/system-impact-v1.md) / [Skill](../skills/system-impact/SKILL.md) |
 | example-only | 合成示例，不代表实际经验 | 示例 | 未验收 | [模板](lesson.md) |
 
 公开索引不记录私人案例或原反馈事件标识。

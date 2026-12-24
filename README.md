@@ -6,12 +6,13 @@
 
 - [个人 Dot 工作规范 v4](docs/operator-workflow/v4.md)：用户授权公开的自定义工作流版本，仅供文档参考，不是程序运行入口，不覆盖通用规范或工具权限。
 - `skills/route-task/SKILL.md`：在委派复杂任务前定义范围、依赖、产物与验收。
+- `skills/system-impact/SKILL.md`：每次新需求先核实全系统影响图、资源生命周期、真实完整旅程与失败回滚；`tools/check-system-impact.py` 提供结构完整性检查。
 - `skills/verify-delivery/SKILL.md`：让另一执行代理在批准的独立环境复查冻结候选。
 - `skills/left-shift/SKILL.md`：纠错去重、三次阈值、显式记忆和正反例验证。
 - `tools/skillflow.py`：实际执行以上记录与门槛的 CLI。
 - `examples/`、`experiments/`、`tests/`：纯合成、无私人信息的可复现实验。
 
-三个 Skill 共用本仓的 CLI；保留完整 checkout 或显式把可执行文件路径提供给执行者，不要只复制 Markdown 后声称工具已经存在。项目有自己的更严格交付/安全约定时遵循项目约定。
+route-task、verify-delivery 和 left-shift 共用本仓的 SkillFlow CLI；system-impact 另有独立的规划结构检查器（不替代真实验收）。保留完整 checkout 或显式把可执行文件路径提供给执行者，不要只复制 Markdown 后声称工具已经存在。项目有自己的更严格交付/安全约定时遵循项目约定。
 
 ## 快速运行（Unix shell；其他平台可使用等价临时目录）
 
@@ -59,7 +60,7 @@ python3 -B tools/skillflow.py --db "$db" verify replace-demo --artifact "$work/c
 
 ## 实际协作与事件接入
 
-1. 主统筹负责接收需求、派发、协调资源、汇总与交付；不承担具体制作。选取一名统筹执行者及若干互不冲突的执行者，按独立产物划分，在并发限制中留出独立复验位置。复杂需求先参考→拆解→方案→制作→验收。
+1. 主统筹负责接收需求、派发、协调资源、汇总与交付；不承担具体制作。选取一名统筹执行者及若干互不冲突的执行者，按独立产物划分，在并发限制中留出独立复验位置。每次新需求先按 [system-impact](skills/system-impact/SKILL.md) 核实上下游与完整资源/用户旅程，再参考→拆解→方案→制作→验收；简单任务可简短说明影响，不为填表扩张任务。
 2. 使用项目真实工具启动子任务/CI；卡片及候选指纹是交接契约。改动后的候选须真实重跑，不以完成消息代替通过。独立验收证据应指向实际工件、版本、入口和输出；项目无法实测的部分标受阻。
 3. `event` 接受与当前任务、候选 SHA 和检查版本绑定的 `candidate.changed`、`ci.completed` 或 `user.correction` 通知 ID，并在 SQLite 去重。它不会调用 CI、自动生成新任务或授权发布。接入真实原生事件时，外围调度核对来源、当前任务和授权，再调用相应子命令及原生派发器。事件到达与实际检测结果必须分开。
 4. `verified` 表示当前适配器确认的本地验收，不属于发布状态。实际 Git 移动、合并、外部发布需要调用已授权的仓库工具，并回读版本、构建和运行结果，不能从本地记录直接宣布上线。缺环境/凭据/真实验收能力时报告受阻，禁止声称完成。

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "goal": "Add a selectable animated illustration to a catalog and application view",
+  "scope": "Existing authorized product; no new accounts or paid services",
+  "systems": [
+    {
+      "id": "asset",
+      "impact": "Generate and validate illustration and animation manifest",
+      "owner": "asset producer"
+    },
+    {
+      "id": "catalog",
+      "impact": "Register matching version and show a truthful preview",
+      "owner": "catalog owner"
+    },
+    {
+      "id": "ownership",
+      "impact": "Grant exactly once from a completed claim",
+      "owner": "transaction owner"
+    },
+    {
+      "id": "viewer",
+      "impact": "Apply acquired illustration and restore it after restart",
+      "owner": "viewer owner"
+    }
+  ],
+  "links": [
+    {
+      "from": "asset",
+      "to": "catalog",
+      "contract": "stable id, manifest version and content digests",
+      "compatibility": "old static entries remain readable",
+      "failure": "reject incomplete manifest; retain prior version"
+    },
+    {
+      "from": "catalog",
+      "to": "ownership",
+      "contract": "approved stable id and transaction id",
+      "compatibility": "existing claim IDs remain valid",
+      "failure": "failed grant leaves entitlement unconsumed"
+    },
+    {
+      "from": "ownership",
+      "to": "viewer",
+      "contract": "owned resource id and content version",
+      "compatibility": "older save defaults to prior asset version",
+      "failure": "retain prior view and show retry"
+    }
+  ],
+  "coverage": {
+    "upstream": "asset generation and validation",
+    "downstream": "catalog, grant and viewer",
+    "entry_ux": "preview card, obtain, apply, revisit after restart",
+    "data_production": "manifest, digest and entitlement",
+    "data_consumption": "catalog, viewer and persisted selection use matching IDs",
+    "resource_lifecycle": "all eight resource stages declared below",
+    "compatibility": "check previous catalog and saved selection",
+    "failure_rollback": "failed load or claim keeps old selection; retry only same claim",
+    "real_journey": "true entry to preview, claim, apply, restart; repeat failure/retry"
+  },
+  "resources": [
+    {
+      "id": "animated-illustration",
+      "version_contract": "stable asset ID and version; digest-verified manifest",
+      "stages": {
+        "produce": {
+          "system": "asset",
+          "check": "valid file and animation data produced"
+        },
+        "validate": {
+          "system": "asset",
+          "check": "manifest and animation load checks pass"
+        },
+        "register": {
+          "system": "catalog",
+          "check": "new ID and manifest version agree"
+        },
+        "preview": {
+          "system": "catalog",
+          "check": "preview uses matching asset and never grants ownership"
+        },
+        "acquire": {
+          "system": "ownership",
+          "check": "one valid grant and no repeat after retry"
+        },
+        "use": {
+          "system": "viewer",
+          "check": "actual view shows chosen resource and plays animation"
+        },
+        "persist_restore": {
+          "system": "viewer",
+          "check": "restart resolves the same resource/version"
+        },
+        "failure_recovery": {
+          "system": "ownership",
+          "check": "failed claim or interrupted load preserves prior state and can retry"
+        }
+      }
+    }
+  ],
+  "journeys": [
+    {
+      "entry": "normal catalog page",
+      "actions": "open matching preview, obtain once, apply, restart, repeat",
+      "systems": [
+        "asset",
+        "catalog",
+        "ownership",
+        "viewer"
+      ],
+      "observable": "same asset version is actually visible and animation works; one ownership grant",
+      "failure_test": "omit animation resource, interrupt claim, reopen and retry; no duplicate grant",
+      "recovery": "retain prior valid selection, reject incomplete version, safely retry"
+    }
+  ]
+}

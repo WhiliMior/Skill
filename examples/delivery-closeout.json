@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "phase": "closed",
+  "candidate_fingerprint": "sha256:synthetic-fixture-version-1",
+  "producer": "coordinator",
+  "blockers": [],
+  "required_task_ids": [
+    "asset",
+    "ui"
+  ],
+  "tasks": [
+    {
+      "id": "asset",
+      "owner": "producer-assets",
+      "requirement_ref": "synthetic requirement asset",
+      "current_requirement_version": "fixture requirement 1",
+      "experience_intent": "The final illustration appears consistently in the catalog and viewer.",
+      "status": "independent-pass",
+      "blockers": [],
+      "proof": {
+        "candidate_fingerprint": "sha256:synthetic-fixture-version-1",
+        "reviewer": "reviewer-asset",
+        "entry": "synthetic catalog-to-viewer test",
+        "evidence_ref": "synthetic-asset-proof",
+        "requirement_outcome": "declared acceptance met in synthetic example",
+        "baseline_comparison": "declared identical scenario with updated expected result",
+        "whole_journey_and_experience": "declared complete application and restore",
+        "required_checks": "pass"
+      }
+    },
+    {
+      "id": "ui",
+      "owner": "producer-ui",
+      "requirement_ref": "synthetic requirement ui",
+      "current_requirement_version": "fixture requirement 1",
+      "experience_intent": "The final illustration appears consistently in the catalog and viewer.",
+      "status": "independent-pass",
+      "blockers": [],
+      "proof": {
+        "candidate_fingerprint": "sha256:synthetic-fixture-version-1",
+        "reviewer": "reviewer-ui",
+        "entry": "synthetic catalog-to-viewer test",
+        "evidence_ref": "synthetic-ui-proof",
+        "requirement_outcome": "declared acceptance met in synthetic example",
+        "baseline_comparison": "declared identical scenario with updated expected result",
+        "whole_journey_and_experience": "declared complete application and restore",
+        "required_checks": "pass"
+      }
+    }
+  ],
+  "integrated_review": {
+    "reviewer": "independent-integrated-reviewer",
+    "candidate_fingerprint": "sha256:synthetic-fixture-version-1",
+    "status": "pass",
+    "evidence_ref": "synthetic integrated proof",
+    "real_journey": "synthetic catalog, claim, view, restart"
+  },
+  "producer_decision": {
+    "by": "coordinator",
+    "candidate_fingerprint": "sha256:synthetic-fixture-version-1",
+    "status": "accept",
+    "rationale": "synthetic example preserves all declared requirements and complete journey"
+  },
+  "delivery": {
+    "candidate_fingerprint": "sha256:synthetic-fixture-version-1",
+    "status": "verified",
+    "receipt": "synthetic-delivery-receipt"
+  }
+}

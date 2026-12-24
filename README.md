@@ -4,6 +4,7 @@
 
 ## 使用方式
 
+- [个人 Dot 工作规范 v4](docs/operator-workflow/v4.md)：用户授权公开的自定义工作流版本，仅供文档参考，不是程序运行入口，不覆盖通用规范或工具权限。
 - `skills/route-task/SKILL.md`：在委派复杂任务前定义范围、依赖、产物与验收。
 - `skills/verify-delivery/SKILL.md`：让另一执行代理在批准的独立环境复查冻结候选。
 - `skills/left-shift/SKILL.md`：纠错去重、三次阈值、显式记忆和正反例验证。

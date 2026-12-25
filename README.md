@@ -7,7 +7,7 @@
 - [个人 Dot 工作规范 v4](docs/operator-workflow/v4.md)：用户授权公开的自定义工作流版本，仅供文档参考，不是程序运行入口，不覆盖通用规范或工具权限。
 - `skills/route-task/SKILL.md`：在委派复杂任务前定义范围、依赖、产物与验收。
 - `skills/system-impact/SKILL.md`：每次新需求先核实全系统影响图、资源生命周期、真实完整旅程与失败回滚；`tools/check-system-impact.py` 提供结构完整性检查。
-- `skills/verify-delivery/SKILL.md`：让另一执行代理在批准的独立环境复查冻结候选。
+- `skills/verify-delivery/SKILL.md`：让另一执行代理在批准的独立环境复查冻结候选；长期任务按[持久检查点](docs/lessons/checkpoint-durability-v1.md)保存并回读可恢复的候选。
 - `skills/left-shift/SKILL.md`：纠错去重、三次阈值、显式记忆和正反例验证。
 - `tools/skillflow.py`：实际执行以上记录与门槛的 CLI。
 - `examples/`、`experiments/`、`tests/`：纯合成、无私人信息的可复现实验。

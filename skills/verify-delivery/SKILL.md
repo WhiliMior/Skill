@@ -22,3 +22,5 @@ Use `tools/skillflow.py` from this repository and the [README](../../README.md) 
 - Check [delivery closeout](../../templates/delivery-checkup.md) with `python3 -B tools/check-delivery-closeout.py <private-closeout.json>` when available. This is an additional declaration-completeness gate, not identity verification or proof of real observations. Ready for delivery and actual delivery are distinct; close only after actual verified receipt (or an explicit user stop, recorded as such, not as success).
 
 For scoped selection, versioned artifacts, readiness-dependent transactions, or rendered rigs, use the relevant [behavioral probes](../../docs/lessons/behavior-contracts-v1.md). The fixtures do not replace actual product tests.
+
+For visible interactions and continuous rendered output, apply [separate visual acceptance](../../docs/lessons/visual-acceptance-v1.md) where relevant. An accepted route or correct business state alone does not clear a visual defect; the synthetic example is not a measurement of a user device or a universal frame threshold.

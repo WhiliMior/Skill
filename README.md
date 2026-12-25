@@ -8,7 +8,7 @@
 - `skills/route-task/SKILL.md`：在委派复杂任务前定义范围、依赖、产物与验收。
 - `skills/system-impact/SKILL.md`：每次新需求先核实全系统影响图、资源生命周期、真实完整旅程与失败回滚；`tools/check-system-impact.py` 提供结构完整性检查。
 - `skills/verify-delivery/SKILL.md`：让另一执行代理在批准的独立环境复查冻结候选；长期任务按[持久检查点](docs/lessons/checkpoint-durability-v1.md)保存并回读可恢复的候选。 可见交互按[独立视觉门禁](docs/lessons/visual-acceptance-v1.md)另外检查实际连续画面。
-- `skills/left-shift/SKILL.md`：纠错去重、三次阈值、显式记忆和正反例验证。
+- `skills/left-shift/SKILL.md`：纠错去重、三次阈值、显式记忆和正反例验证。 生成式方法的单例修复按[跨情境复验](docs/lessons/generative-generalization-v1.md)区分通用方法、实例事实与阶段证据，并检查留出和反事实。
 - `tools/skillflow.py`：实际执行以上记录与门槛的 CLI。
 - `examples/`、`experiments/`、`tests/`：纯合成、无私人信息的可复现实验。
 

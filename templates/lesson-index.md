@@ -11,6 +11,7 @@
 | asset-lineage-v1 | 持久制品来源、渲染隔离与迁移 | 合成正反例通过，产品实测另计 | 探针 v1；3 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#lineage) |
 | ready-commit-v1 | 实际可用状态与幂等提交 | 合成正反例通过，产品实测另计 | 探针 v1；3 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#readiness) |
 | visible-rig-v1 | 实际可见像素、骨架与动作 | 合成正反例通过，产品实测另计 | 探针 v1；3 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#rig) |
+| generative-generalization-v1 | 生成式跨情境复验、阶段证据与完整链 | 已有真实正负对照和独立整链复验；其它输入另测 | 证据范围与完整链复核补充 v1 | [经验](../docs/lessons/generative-generalization-v1.md) |
 | example-only | 合成示例，不代表实际经验 | 示例 | 未验收 | [模板](lesson.md) |
 
 公开索引不记录私人案例或原反馈事件标识。

@@ -20,4 +20,6 @@ A feature is a change to an existing product and its relationships, not an isola
    It checks structure and reachability of declared nodes, lifecycle stage declarations, and whether one planned journey covers all applicable stages of a resource. It cannot discover unlisted systems or infer whether a declared edge, non-applicability reason, or test expectation is true. The coordinator and an independent reviewer must inspect the real product and test the complete user journey. A structurally complete plan is not an accepted product.
 6. After production, verify the same resource/version at producer and consumer, and exercise the end-to-end journey and failure/rollback path on the same candidate. Preserve pass/fail/not-run as separate facts. Refresh the impact map when requirements change or a dependency moves, and repeat affected checks before merging or delivery.
 
+对于多页面或重复交互，开工时先读取现有原始需求版本、设计与实际共享代码，按[需求追踪与共享交互组件](../../docs/lessons/system-impact-v1.md#需求追踪与共享交互组件适用时)补可机读的验收映射和组件/调用者清单；明确共用 token、API、动效及语义不同的返回/关闭/确认契约，以单一实现和有序迁移避免逐页复制。实际用户入口跨页复验，静态表格不证明共用层已接入。
+
 Keep actual project maps, raw requirements, private artifacts and credentials out of a public skill repository. Publish only generic methods and synthetic examples. See the [experience entry](../../docs/lessons/system-impact-v1.md) for the verification scope.

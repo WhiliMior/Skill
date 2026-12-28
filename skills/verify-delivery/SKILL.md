@@ -23,4 +23,6 @@ Use `tools/skillflow.py` from this repository and the [README](../../README.md) 
 
 For scoped selection, versioned artifacts, readiness-dependent transactions, or rendered rigs, use the relevant [behavioral probes](../../docs/lessons/behavior-contracts-v1.md). The fixtures do not replace actual product tests.
 
+对于异步导航、转场及触发外部供应方的交互，按[导航完成不等于交互可用](../../docs/lessons/behavior-contracts-v1.md#interaction-readiness)从真实入口验证就绪、实际点击、请求／响应和业务状态；无请求不得误判为供应方失败。
+
 For visible interactions and continuous rendered output, apply [separate visual acceptance](../../docs/lessons/visual-acceptance-v1.md) where relevant. An accepted route or correct business state alone does not clear a visual defect; the synthetic example is not a measurement of a user device or a universal frame threshold.

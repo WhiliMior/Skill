@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | system-impact-v1 | 新需求的整体系统影响、共用能力与资源生命周期 | 已核合成门禁；能力复用需实际调用者复验 | impact-map schema 1；11 个合成测试；能力复用人工门补充 | [经验](../docs/lessons/system-impact-v1.md) / [能力复用](../docs/lessons/system-impact-v1.md#共用业务能力与接口复用门适用时) / [Skill](../skills/system-impact/SKILL.md) |
 | checkpoint-durability-v1 | 长时研发候选及关键证据可恢复、接收端校验 | 已核合成正反例，真实存储恢复另计 | 字节恢复探针 v1；6 个合成测试 | [经验与检查](../docs/lessons/checkpoint-durability-v1.md) |
-| continuous-delivery-v1 | 长时多任务跟进、原需求溯源、固定验收环境资格与制作人整体验收 | 已核合成门禁；真实供应方端到端资格需实测 | closeout schema 1；12 个合成测试；真实环境资格与连接准备人工门补充 | [经验](../docs/lessons/continuous-delivery-v1.md) / [跟进签收模板](delivery-checkup.md) / [验收环境资格](../skills/verify-delivery/SKILL.md#真实供应方端到端验收的环境门适用时) |
+| continuous-delivery-v1 | 长时多任务跟进、原需求溯源、固定验收环境资格与制作人整体验收 | 已核合成门禁；真实供应方端到端资格需实测 | closeout schema 1；12 个合成测试；真实环境资格、连接准备与正式 QA 来源人工门补充 | [经验](../docs/lessons/continuous-delivery-v1.md) / [跟进签收模板](delivery-checkup.md) / [验收环境资格](../skills/verify-delivery/SKILL.md#真实供应方端到端验收的环境门适用时) |
 | selection-scope-v1 | 自然语言选择、前态与约束作用域 | 合成正反例通过，产品实测另计 | 探针 v1；4 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#scope) |
 | asset-lineage-v1 | 持久制品来源、渲染隔离与迁移 | 合成正反例通过，产品实测另计 | 探针 v1；3 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#lineage) |
 | ready-commit-v1 | 实际可用状态、导航后真实交互与幂等提交 | 3 个合成提交正反例通过；交互就绪另有实际独立正反对照，其它产品须复验 | 探针 v1；3 个合成测试；真实入口/请求/业务状态补充 v1 | [提交经验](../docs/lessons/behavior-contracts-v1.md#readiness) / [交互就绪](../docs/lessons/behavior-contracts-v1.md#interaction-readiness) |

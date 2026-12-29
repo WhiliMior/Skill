@@ -7,6 +7,7 @@ description: Independently verify a frozen candidate with actual checks and evid
 
 Use `tools/skillflow.py` from this repository and the [README](../../README.md) for exact CLI examples.
 
+- Require the producer and integration owner's [pre-handoff vertical-slice evidence](../../docs/lessons/system-impact-v1.md#制作阶段的真实小闭环与合流门适用时) where applicable. Independent QA is a separate gate, not the first time the combined product is exercised; missing or blocked producer evidence must remain explicit, not silently waived by a later unit-test count.
 - Check the actual candidate independently, with the project's real entry point and declared requirements; save evidence of concrete actions, observations and artifact version. Use separate workspace or fresh test state, not the producer's assertion.
 - For implemented local adapters, use `record-proof TASK --verifier ID --check CHECK --artifact PATH` for every required check. The ledger rejects producer self-attestation, unsupported arbitrary commands and stale artifact fingerprints. It re-executes checks at `verify TASK --artifact PATH`.
 - Missing evidence, wrong output, invalidated candidate or unsupported real verification is a blocker, not a pass. Report checks actually run, failures and anything untested. Don't infer independent identity from role strings or trust a mutable ledger as a cryptographic signature.

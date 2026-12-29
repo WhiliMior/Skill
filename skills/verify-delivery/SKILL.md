@@ -28,6 +28,8 @@ Use `tools/skillflow.py` from this repository and the [README](../../README.md) 
 - **会过期的资格与跟进**：资格记录绑定实际环境代次、候选版本、供应方、授权与成本条件、测试输入范围。环境重建、依赖或版本改变、授权撤回／到期、供应方连接失效或证据不能回读时，暂停受影响的真实验证并复核相应资格；不把旧登录、旧回执或另一版本结果沿用为当前许可。在持续任务约定的真实检查周期核对这一状态，先处理可逆的正常环境问题、保全原在途请求与实际证据；未知请求不自动重复，不绕开拒绝或费用边界。其余合法受控工作可继续，但报告清楚区分环境未就绪、入口失败、供应方失败、业务失败和未运行项。
 - **最小正反对照与范围**：在同候选、同入口与输入范围下，正例是获准的真实请求有匹配回执，完整代表旅程的应用结果及冷恢复均成立，独立评审所需原证可取。反例是仅登录成功、仅替身生成、真实请求成功但应用结果未接受、恢复后丢失结果或重复扣费、凭据已到期仍沿用旧证、录制不可回读却声明已评审。分别记录当前资格和实际运行结果；无合法真实调用资格的样本只能检验分类和停止行为，不要求真正发请求。此条是已有实际验收中的通用证据边界补充，不宣称本仓新运行外部模型、录制或新增可执行验证器。
 
+- For features that add or change a shared business capability, verify the [capability reuse contract](../../docs/lessons/system-impact-v1.md#共用业务能力与接口复用门适用时) at all affected real consumers before merging. Exercise the authoritative state, authorization, resource and idempotency boundaries; keep legitimate role/version differences intact, and do not infer equivalence from shared labels or identical bytes alone.
+
 ## Multi-lane product closeout
 
 - The coordinating producer governs the complete deliverable, not just the number of returned tasks. Keep the approved original requirement/version linked in each private task card. Verify what was realized, whether the actual experience improved under the same comparison conditions, and whether the complete user journey works across affected systems. Pursue worthwhile polish within the authorized scope, not feature creep.

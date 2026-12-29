@@ -22,4 +22,6 @@ A feature is a change to an existing product and its relationships, not an isola
 
 对于多页面或重复交互，开工时先读取现有原始需求版本、设计与实际共享代码，按[需求追踪与共享交互组件](../../docs/lessons/system-impact-v1.md#需求追踪与共享交互组件适用时)补可机读的验收映射和组件/调用者清单；明确共用 token、API、动效及语义不同的返回/关闭/确认契约，以单一实现和有序迁移避免逐页复制。实际用户入口跨页复验，静态表格不证明共用层已接入。
 
+对后端与跨系统业务能力，开工前也按[共用业务能力与接口复用门](../../docs/lessons/system-impact-v1.md#共用业务能力与接口复用门适用时)查现有能力、共同所有者、全部真实调用者、唯一权威状态和授权契约；同语义复用，确有语义或信任边界差异才新增适配器，保留版本和角色兼容。合并前由独立验收者从各受影响真实入口检验，不以接口名称或哈希代替行为。
+
 Keep actual project maps, raw requirements, private artifacts and credentials out of a public skill repository. Publish only generic methods and synthetic examples. See the [experience entry](../../docs/lessons/system-impact-v1.md) for the verification scope.

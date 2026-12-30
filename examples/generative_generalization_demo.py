@@ -51,5 +51,129 @@ class StructuralExamples(unittest.TestCase):
     def test_missing_action(self): self.check_fault(lambda r:r["traces"][0]["outcome"].pop("action"),"causal-record")
     def test_effect_missing(self): self.check_fault(lambda r:r["traces"][1]["outcome"].update(state="queued"),"effect")
 
+# Standalone fabricated counterfactuals. No external service or language parser.
+FIXED = {"revision": 2, "stock": "linen", "width_mm": 18, "owner": "local-demo"}
+PATTERNS = {"stripes", "dots"}
+
+
+def old_label(reply):
+    # Deliberately brittle illustrative policy: force echo of all known fields.
+    if type(reply) is not dict or set(reply) != set(FIXED) | {"pattern"}:
+        return None
+    return dict(reply) if all(reply[k] == v for k, v in FIXED.items()) and type(reply["pattern"]) is str and reply["pattern"] in PATTERNS else None
+
+
+def projected_label(reply, owner, measured_width):
+    # The measurement and caller identity are separate authoritative toy inputs.
+    if owner != FIXED["owner"] or measured_width != FIXED["width_mm"]:
+        return None
+    if type(reply) is not dict or type(reply.get("pattern")) is not str or reply["pattern"] not in PATTERNS:
+        return None
+    return {**FIXED, "pattern": reply["pattern"]}
+
+
+# A fabricated capability matrix for one selected service/protocol/model tuple.
+CAPABILITIES = {
+    ("service-a", "endpoint-one", "variant-x"): {"strict_schema": True, "json_object": True},
+    ("service-a", "endpoint-two", "variant-x"): {"strict_schema": False, "json_object": True},
+    ("service-b", "endpoint-one", "variant-y"): {"strict_schema": False, "json_object": False},
+}
+
+
+def old_request(selected):
+    # Deliberately fictional flawed rule: assume all endpoints support schema.
+    return {"destination": selected, "format": "strict_schema"}
+
+
+def planned_request(selected, allow_json_object):
+    supported = CAPABILITIES.get(selected, {})
+    if supported.get("strict_schema") is True:
+        return {"destination": selected, "format": "strict_schema"}
+    if allow_json_object and supported.get("json_object") is True:
+        return {"destination": selected, "format": "json_object"}
+    return None
+
+
+def simulated_transport(request):
+    # A fixture, not network transport or a capability discovery routine.
+    if request is None:
+        return "not-dispatched"
+    allowed = CAPABILITIES.get(request["destination"], {})
+    return "accepted-format" if allowed.get(request["format"]) is True else "unsupported-or-unknown"
+
+
+def safe_stage(mark, matched, _untrusted_detail):
+    known = {"transport", "parse", "schema", "finish", "accepted"}
+    return {"stage": mark if type(mark) is str and mark in known else "unknown",
+            "binding_matches": matched is True}
+
+
+def old_prose_check(text):
+    # Wrong on purpose: a toy word gate rejects dialogue and quoted names.
+    return '"' not in text and "I" not in text
+
+
+def trusted_record(text, event):
+    # The narrative is archived as expression. This example never interprets it.
+    # event stands for independent authoritative input, NOT model metadata.
+    fact = None
+    if (type(event) is dict and event.get("proven") is True and
+            (event.get("owner"), event.get("stage"), event.get("action")) == ("local-demo", "current", "filed") and
+            type(event.get("object")) is str and event["object"]):
+        fact = {"owner": "local-demo", "action": "filed", "object": event["object"]}
+    return {"expression": text, "fact": fact}
+
+
+class ContractExamples(unittest.TestCase):
+    def test_required_projection_and_separate_authority(self):
+        expected = {**FIXED, "pattern": "dots"}
+        self.assertEqual(old_label(expected), expected)
+        for reply in ({"pattern": "dots"},
+                      {"pattern": "dots", "explanation": "a short decorative note"},
+                      {"pattern": "dots", "revision": 999, "owner": "untrusted",
+                       "width_mm": 999, "data": {"category": "other"}}):
+            with self.subTest(reply=reply):
+                self.assertIsNone(old_label(reply))
+                actual = projected_label(reply, "local-demo", 18)
+                self.assertEqual(actual, expected)
+                self.assertEqual(digest(actual), digest(expected))
+        for bad in ({}, {"pattern": "not-in-catalog"}, {"pattern": ["dots"]}, []):
+            self.assertIsNone(projected_label(bad, "local-demo", 18))
+            self.assertIsNone(old_label(bad))
+        self.assertIsNone(projected_label({"pattern": "dots"}, "wrong-owner", 18))
+        self.assertIsNone(projected_label({"pattern": "dots"}, "local-demo", 19))
+
+    def test_selected_capability_and_safe_unknown_phase(self):
+        strict = ("service-a", "endpoint-one", "variant-x")
+        basic = ("service-a", "endpoint-two", "variant-x")
+        absent = ("service-b", "endpoint-one", "variant-y")
+        unknown = ("service-a", "endpoint-one", "unlisted")
+        self.assertEqual(simulated_transport(old_request(basic)), "unsupported-or-unknown")
+        for selected, fmt in ((strict, "strict_schema"), (basic, "json_object")):
+            request = planned_request(selected, True)
+            self.assertEqual(request, {"destination": selected, "format": fmt})
+            self.assertEqual(simulated_transport(request), "accepted-format")
+        for selected in (absent, unknown):
+            self.assertEqual(simulated_transport(planned_request(selected, True)), "not-dispatched")
+        self.assertIsNone(planned_request(basic, False))
+        for stage in ("transport", "parse", "schema", "finish", "accepted", "unlisted"):
+            marker = safe_stage(stage, False, {"raw": "do not copy me"})
+            self.assertEqual(marker, {"stage": stage if stage != "unlisted" else "unknown",
+                                      "binding_matches": False})
+            self.assertNotIn("raw", marker)
+
+    def test_expression_is_not_memory_or_permission(self):
+        text = 'I heard someone say "The form is filed."'
+        self.assertFalse(old_prose_check(text))
+        self.assertEqual(trusted_record(text, None), {"expression": text, "fact": None})
+        authority = {"owner": "local-demo", "stage": "current", "action": "filed",
+                     "proven": True, "object": "document-1"}
+        expected = {"owner": "local-demo", "action": "filed", "object": "document-1"}
+        self.assertEqual(trusted_record(text, authority)["fact"], expected)
+        for wrong in ({"owner": "another"}, {"stage": "prior"}, {"proven": False}, {"proven": 1},
+                      {"action": "planned"}, {"object": ""}):
+            self.assertIsNone(trusted_record(text, {**authority, **wrong})["fact"])
+        self.assertIsNone(trusted_record("It is certainly filed.", None)["fact"])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

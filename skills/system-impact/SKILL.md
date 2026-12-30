@@ -24,4 +24,6 @@ A feature is a change to an existing product and its relationships, not an isola
 
 对后端与跨系统业务能力，开工前也按[共用业务能力与接口复用门](../../docs/lessons/system-impact-v1.md#共用业务能力与接口复用门适用时)查现有能力、共同所有者、全部真实调用者、唯一权威状态和授权契约；同语义复用，确有语义或信任边界差异才新增适配器，保留版本和角色兼容。合并前由独立验收者从各受影响真实入口检验，不以接口名称或哈希代替行为。
 
+涉及持久新能力与预览后确认的任务，在设计和分工阶段选择相应的[跨版本拒写](../../docs/lessons/behavior-contracts-v1.md#downgrade-compatibility)与[共享真实可用依据](../../docs/lessons/behavior-contracts-v1.md#shared-readiness-proof)验收门。明确恢复前的版本边界、真实消费端、缓存身份及一次性副作用；不是为没有持久或可用状态变化的简单任务额外加门。
+
 Keep actual project maps, raw requirements, private artifacts and credentials out of a public skill repository. Publish only generic methods and synthetic examples. See the [experience entry](../../docs/lessons/system-impact-v1.md) for the verification scope.

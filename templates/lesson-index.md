@@ -9,8 +9,8 @@
 | continuous-delivery-v1 | 长时多任务跟进、原需求溯源、固定验收环境资格与制作人整体验收 | 已核合成门禁；真实供应方端到端资格需实测 | closeout schema 1；12 个合成测试；真实环境资格、原生远程授权步骤、连接准备与正式 QA 来源人工门补充 | [经验](../docs/lessons/continuous-delivery-v1.md) / [跟进签收模板](delivery-checkup.md) / [验收环境资格](../skills/verify-delivery/SKILL.md#真实供应方端到端验收的环境门适用时) |
 | selection-scope-v1 | 自然语言选择、前态与约束作用域 | 合成正反例通过，产品实测另计 | 探针 v1；4 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#scope) |
 | asset-lineage-v1 | 持久制品来源、渲染隔离与迁移 | 合成正反例通过，产品实测另计 | 探针 v1；3 个测试 | [经验](../docs/lessons/behavior-contracts-v1.md#lineage) |
-| ready-commit-v1 | 实际可用状态、导航后真实交互与幂等提交 | 3 个合成提交正反例通过；交互就绪另有实际独立正反对照，其它产品须复验 | 探针 v1；3 个合成测试；真实入口/请求/业务状态补充 v1 | [提交经验](../docs/lessons/behavior-contracts-v1.md#readiness) / [交互就绪](../docs/lessons/behavior-contracts-v1.md#interaction-readiness) |
-| visible-rig-v1 | 实际可见像素、骨架、动作、多档显示和既定设计源的兑现 | 原合成正反例通过；固定设计源交接、实际产品视觉对照为人工门 | 探针 v1；3 个测试；设计源／同候选图像合同与多档视觉人工门（产品实测另记） | [经验](../docs/lessons/behavior-contracts-v1.md#rig) / [视觉门禁](../docs/lessons/visual-acceptance-v1.md) |
+| ready-commit-v1 | 实际可用状态、导航后真实交互与幂等提交 | 3 个合成提交正反例通过；交互就绪另有实际独立正反对照，其它产品须复验 | 探针 v1；3 个合成测试；真实入口/请求/业务状态补充 v1；最简恢复合成探针 | [提交经验](../docs/lessons/behavior-contracts-v1.md#readiness) / [交互就绪](../docs/lessons/behavior-contracts-v1.md#interaction-readiness) / [最简恢复](../docs/lessons/behavior-contracts-v1.md#minimal-visible-recovery) |
+| visible-rig-v1 | 实际可见像素、骨架、动作、多档显示和既定设计源的兑现 | 原合成正反例通过；固定设计源交接、实际产品视觉对照为人工门 | 探针 v1；3 个测试；设计源／同候选图像合同与多档视觉人工门；运行时重排/命中几何对照（18断言合成探针含恢复；产品实测另记） | [经验](../docs/lessons/behavior-contracts-v1.md#rig) / [视觉门禁](../docs/lessons/visual-acceptance-v1.md) |
 | generative-generalization-v1 | 生成式跨情境复验、阶段证据与完整链 | 已有真实正负对照和独立整链复验；其它输入另测 | 证据范围与完整链复核补充 v1 | [经验](../docs/lessons/generative-generalization-v1.md) |
 | example-only | 合成示例，不代表实际经验 | 示例 | 未验收 | [模板](lesson.md) |
 

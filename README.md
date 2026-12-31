@@ -8,6 +8,7 @@
 - `skills/route-task/SKILL.md`：在委派复杂任务前定义范围、依赖、产物与验收。
 - `skills/system-impact/SKILL.md`：每次新需求先核实全系统影响图、资源生命周期、真实完整旅程与失败回滚；涉及多页交互时读[需求追踪与共享组件](docs/lessons/system-impact-v1.md#需求追踪与共享交互组件适用时)，先定共同接口、动效和返回语义；开发交接前按[真实小闭环与合流门](docs/lessons/system-impact-v1.md#制作阶段的真实小闭环与合流门适用时)证明生产者到真实消费者的贯通，不能代替最终独立验收；`tools/check-system-impact.py` 提供结构完整性检查。
 - `skills/verify-delivery/SKILL.md`：让另一执行代理在批准且已核实际入口资格的[独立验收环境](skills/verify-delivery/SKILL.md#独立固定验收环境的资格适用多轮产品迭代)复查冻结候选；长期任务按[持久检查点](docs/lessons/checkpoint-durability-v1.md)保存并回读可恢复的候选。 可见交互按[独立视觉门禁](docs/lessons/visual-acceptance-v1.md)另外检查实际连续画面；混合主题下按同一条目的[局部表面可读性](docs/lessons/visual-acceptance-v1.md#局部表面与全局主题的可读性)检查文字与真实承载背景。
+- 互动配乐验收可用[独立听审与场景衔接](docs/lessons/game-music-review-v1.md)，区分作曲判断、离线试验和真实入口录音。
 - 持久能力或预览后确认的任务，按[行为验收经验](docs/lessons/behavior-contracts-v1.md)选择[跨版本拒写](docs/lessons/behavior-contracts-v1.md#downgrade-compatibility)及[共享真实可用依据](docs/lessons/behavior-contracts-v1.md#shared-readiness-proof)、[激活身份与待确认目标](docs/lessons/behavior-contracts-v1.md#active-intent-binding)；验证使用实际旧／新档、实际消费端，不替代独立正式验收。
 - `skills/left-shift/SKILL.md`：纠错去重、三次阈值、显式记忆和正反例验证。 生成式方法的单例修复按[跨情境复验](docs/lessons/generative-generalization-v1.md)区分通用方法、实例事实与阶段证据，并检查留出和反事实；生成资源按[同一条目的输入合法化与最小探针](docs/lessons/generative-generalization-v1.md#生成资源的生产输入先合法化适用时)只请求未知变量、按实际供应能力构造请求，并分离创作表达与权威事实。 互动叙事可用[匿名人工审读对照](examples/interactive_narrative_review_examples.md)观察选择、因果与真实阶段，不代替实际生成测试。
 - `tools/skillflow.py`：实际执行以上记录与门槛的 CLI。

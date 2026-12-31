@@ -175,5 +175,45 @@ class ContractExamples(unittest.TestCase):
             self.assertIsNone(trusted_record(text, {**authority, **wrong})["fact"])
         self.assertIsNone(trusted_record("It is certainly filed.", None)["fact"])
 
+
+# Standalone toy exhibit: expression admission does not authorize an order.
+EXHIBIT = "A lamp casts a long shadow."
+def old_exhibit_brief(reply):
+    return isinstance(reply, dict) and reply.get("brief") == EXHIBIT
+
+def exhibit_decision(reply, scope, grant, remaining, order):
+    if type(reply) is not dict or "brief" not in reply:
+        return "invalid"
+    brief = reply["brief"]
+    if brief is None:
+        return "no-order"
+    if type(brief) is not str or not brief.strip() or len(brief) > 100:
+        return "invalid"
+    # These are independent fixture inputs, not values supplied by the author.
+    if scope != ("display-1", "panel-2") or grant is not True or remaining < 1 or order != "not-sent":
+        return "hold"
+    return "eligible"
+
+class OptionalBriefExamples(unittest.TestCase):
+    def test_word_matching_is_not_structural_admission(self):
+        for text in ('A card labelled "Light" beside the lamp.',
+                     'A glowing fixture with an elongated shadow.',
+                     'Show how the shadow changes if the lamp moves.'):
+            with self.subTest(text=text):
+                reply = {"brief": text}
+                self.assertFalse(old_exhibit_brief(reply))
+                self.assertEqual(exhibit_decision(reply, ("display-1", "panel-2"), True, 1, "not-sent"), "eligible")
+
+    def test_optional_output_and_independent_order_controls(self):
+        def decide(reply, scope=("display-1", "panel-2"), grant=True, remaining=1, order="not-sent"):
+            return exhibit_decision(reply, scope, grant, remaining, order)
+        self.assertEqual(decide({"brief": None}), "no-order")
+        for invalid in ({}, {"brief": ""}, {"brief": " "}, {"brief": []}, {"brief": "a"*101}):
+            self.assertEqual(decide(invalid), "invalid")
+        for change in ({"scope": ("display-2", "panel-2")}, {"scope": ("display-1", "panel-3")},
+                       {"grant": False}, {"remaining": 0}, {"order": "sent"}, {"order": "unknown"}):
+            self.assertEqual(decide({"brief": EXHIBIT}, **change), "hold")
+        self.assertEqual(decide({"brief": EXHIBIT}), "eligible")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
